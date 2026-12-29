@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer CRUD Manager</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Customer CRUD Manager</h1>
+        <nav aria-label="Page navigation">
+            <button class="nav-button active" type="button" data-section="customers-section">Customers</button>
+            <button class="nav-button" type="button" data-section="form-section">Add Customer</button>
+            <button class="nav-button" type="button" data-section="registration-section">Register</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="customers-section" class="page-section">
+            <div class="section-heading">
+                <h2>Customers</h2>
+                <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+            </div>
+            <p id="status-message" class="status-message" role="status"></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First name</th>
+                            <th>Last name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="form-section" class="page-section hidden">
+            <h2 id="form-title">Add Customer</h2>
+            <form id="customer-form">
+                <input id="customer-id" type="hidden">
+
+                <label for="firstname">First name</label>
+                <input id="firstname" name="firstname" type="text" required maxlength="100">
+
+                <label for="lastname">Last name</label>
+                <input id="lastname" name="lastname" type="text" required maxlength="100">
+
+                <label for="emailid">Email</label>
+                <input id="emailid" name="emailid" type="email" required maxlength="255">
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required minlength="1" maxlength="255">
+
+                <div class="form-actions">
+                    <button id="save-button" class="primary-button" type="submit">Create Customer</button>
+                    <button id="cancel-button" class="secondary-button hidden" type="button">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="registration-section" class="page-section hidden">
+            <h2>Customer Registration</h2>
+            <p>Create a new customer account using the registration form.</p>
+            <p id="registration-status" class="status-message" role="status"></p>
+            <form id="registration-form">
+                <label for="register-firstname">First name</label>
+                <input id="register-firstname" name="firstname" type="text" required maxlength="100">
+
+                <label for="register-lastname">Last name</label>
+                <input id="register-lastname" name="lastname" type="text" required maxlength="100">
+
+                <label for="register-emailid">Email</label>
+                <input id="register-emailid" name="emailid" type="email" required maxlength="255">
+
+                <label for="register-password">Password</label>
+                <input id="register-password" name="password" type="password" required minlength="1" maxlength="255">
+
+                <label for="register-confirm-password">Confirm password</label>
+                <input id="register-confirm-password" name="confirm_password" type="password" required minlength="1" maxlength="255">
+
+                <div class="form-actions">
+                    <button class="primary-button" type="submit">Register Customer</button>
+                    <button id="registration-clear-button" class="secondary-button" type="button">Clear</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
