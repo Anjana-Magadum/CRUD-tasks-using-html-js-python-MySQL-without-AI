@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer CRUD Manager</title>
+    <script>
+        const assetPrefix = window.location.protocol === "file:" ? "./" : "/static/";
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = assetPrefix + "styles.css";
+        document.head.appendChild(stylesheet);
+    </script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">CM</div>
+                <div>
+                    <strong>Client Manager</strong>
+                    <span>Customer portal</span>
+                </div>
+            </div>
+            <nav class="side-nav" aria-label="Page navigation">
+                <button class="nav-button active" type="button" data-section="customers-section">
+                    <span class="nav-icon">▦</span> Customers
+                </button>
+                <button class="nav-button" type="button" data-section="form-section">
+                    <span class="nav-icon">＋</span> Add customer
+                </button>
+                <button class="nav-button" type="button" data-section="registration-section">
+                    <span class="nav-icon">♙</span> Registration
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <div><strong>System online</strong><small>Database connected</small></div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Workspace</p>
+                    <h1 id="page-title">Customers</h1>
+                </div>
+                <button class="topbar-button" type="button" data-section="registration-section">New registration</button>
+            </header>
+
+            <section id="customers-section" class="page-section">
+                <div class="stats-grid">
+                    <article class="stat-card"><span>Total customers</span><strong id="customer-count">0</strong></article>
+                    <article class="stat-card"><span>Records</span><strong id="record-count">Live</strong></article>
+                    <article class="stat-card"><span>Access</span><strong>Secure</strong></article>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">Directory</p><h2>All customers</h2></div>
+                        <button id="refresh-button" class="secondary-button" type="button">↻ Refresh</button>
+                    </div>
+                    <p id="status-message" class="status-message" role="status"></p>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="customers-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="form-section" class="page-section hidden">
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <p class="eyebrow">Customer details</p>
+                        <h2 id="form-title">Add customer</h2>
+                        <p>Enter the customer information below.</p>
+                    </div>
+                    <form id="customer-form" class="modern-form">
+                        <input id="customer-id" type="hidden">
+                        <div class="field-grid">
+                            <div class="field"><label for="firstname">First name</label><input id="firstname" name="firstname" type="text" required maxlength="100" placeholder="John"></div>
+                            <div class="field"><label for="lastname">Last name</label><input id="lastname" name="lastname" type="text" required maxlength="100" placeholder="Doe"></div>
+                        </div>
+                        <div class="field"><label for="emailid">Email address</label><input id="emailid" name="emailid" type="email" required maxlength="255" placeholder="john@example.com"></div>
+                        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" required maxlength="255" placeholder="Create a password"></div>
+                        <div class="form-actions">
+                            <button id="cancel-button" class="secondary-button hidden" type="button">Cancel</button>
+                            <button id="save-button" class="primary-button" type="submit">Create customer</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="registration-section" class="page-section hidden">
+                <div class="registration-layout">
+                    <aside class="registration-info">
+                        <p class="eyebrow light">Get started</p>
+                        <h2>Create a customer account</h2>
+                        <p>Register a new customer and add them to your directory in seconds.</p>
+                        <ul><li>Unique email protection</li><li>Instant directory updates</li><li>Secure account records</li></ul>
+                    </aside>
+                    <div class="registration-card">
+                        <div class="form-card-header">
+                            <p class="eyebrow">New account</p>
+                            <h2>Customer registration</h2>
+                            <p id="registration-status" class="status-message" role="status"></p>
+                        </div>
+                        <form id="registration-form" class="modern-form">
+                            <div class="field-grid">
+                                <div class="field"><label for="register-firstname">First name</label><input id="register-firstname" name="firstname" type="text" required maxlength="100" placeholder="John"></div>
+                                <div class="field"><label for="register-lastname">Last name</label><input id="register-lastname" name="lastname" type="text" required maxlength="100" placeholder="Doe"></div>
+                            </div>
+                            <div class="field"><label for="register-emailid">Email address</label><input id="register-emailid" name="emailid" type="email" required maxlength="255" placeholder="john@example.com"></div>
+                            <div class="field-grid">
+                                <div class="field"><label for="register-password">Password</label><input id="register-password" name="password" type="password" required minlength="6" maxlength="255" placeholder="Minimum 6 characters"></div>
+                                <div class="field"><label for="register-confirm-password">Confirm password</label><input id="register-confirm-password" name="confirm_password" type="password" required minlength="6" maxlength="255" placeholder="Repeat password"></div>
+                            </div>
+                            <div class="form-actions">
+                                <button id="registration-clear-button" class="secondary-button" type="button">Clear</button>
+                                <button class="primary-button" type="submit">Register customer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const appScript = document.createElement("script");
+        appScript.src = (window.location.protocol === "file:" ? "./" : "/static/") + "app.js";
+        document.body.appendChild(appScript);
+    </script>
+</body>
+</html>
