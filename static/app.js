@@ -20,6 +20,13 @@ function showSection(sectionId) {
     document.querySelectorAll(".nav-button").forEach((button) => {
         button.classList.toggle("active", button.dataset.section === sectionId);
     });
+
+    const titles = {
+        "customers-section": "Customers",
+        "form-section": "Add customer",
+        "registration-section": "Registration",
+    };
+    document.querySelector("#page-title").textContent = titles[sectionId];
 }
 
 function setStatus(message, isError = false) {
@@ -77,6 +84,7 @@ async function loadCustomers() {
             });
         }
 
+        document.querySelector("#customer-count").textContent = customers.length;
         setStatus(`${customers.length} customer(s) loaded.`);
     } catch (error) {
         setStatus(error.message, true);
@@ -215,6 +223,10 @@ document.querySelectorAll(".nav-button").forEach((button) => {
         }
         showSection(button.dataset.section);
     });
+});
+
+document.querySelector(".topbar-button").addEventListener("click", (event) => {
+    showSection(event.currentTarget.dataset.section);
 });
 
 document.querySelector("#refresh-button").addEventListener("click", loadCustomers);
